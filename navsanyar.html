@@ -36,6 +36,23 @@
   .hero-shot img { width: 100%; display: block; }
   .hero-shot figcaption { padding: 12px 18px; font-weight: 700; color: #57432a; border-top: 1px solid #f5e3c2; background: #fffaf1; font-size: 15px; }
   .hero-shot figcaption span { display: block; font-weight: 400; font-size: 14px; color: #97836a; }
+  /* ---- hero showcase: auto-rotating tabbed tour of the real screenshots ---- */
+  .hero-show { max-width: 980px; margin: 30px auto 0; text-align: start; }
+  .hero-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
+  .hero-tab { font-family: inherit; cursor: pointer; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.14); color: #fff; font-size: 14.5px; font-weight: 700; padding: 7px 16px 9px; border-radius: 999px; position: relative; overflow: hidden; }
+  .hero-tab:hover { background: rgba(255,255,255,.26); }
+  .hero-tab[aria-selected="true"] { background: #fff; color: #7c2d12; border-color: #fff; }
+  .hero-tab .bar { position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; width: 0; background: #f59e0b; }
+  .hero-tab[aria-selected="true"] .bar { animation: hero-progress 5.5s linear forwards; }
+  @keyframes hero-progress { from { width: 0; } to { width: 100%; } }
+  .hero-panel { display: none; }
+  .hero-panel.active { display: block; animation: hero-fade .45s ease; }
+  @keyframes hero-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-panel .hero-shot { margin-top: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-tab[aria-selected="true"] .bar { animation: none; }
+    .hero-panel.active { animation: none; }
+  }
   /* ---- sections ---- */
   .wrap { max-width: 1180px; margin: 0 auto; padding: 30px 18px 10px; }
   section { padding-top: 8px; }
@@ -118,10 +135,30 @@
     <p class="lead">نرخ پایه (دلار، طلا یا هر نرخ دستی) را یک بار تعریف کنید، برای هر محصول فرمول ببندید (نرخ × ضریب + مبلغ ثابت) و با هر تغییر نرخ، همهٔ قیمت‌های متصل خودکار به‌روز می‌شوند — با کمپین‌های زمان‌بندی‌شده، تغییر گروهی و گزارش کامل تغییرات.</p>
     <div class="prices"><span class="price">عرضهٔ اولیه: ۱٬۸۲۰٬۰۰۰ تومان</span><span class="price old">قیمت پایه: ۲٬۴۵۰٬۰۰۰ تومان</span><span class="price">۲۶٪ تخفیف جشنوارهٔ انتشار</span></div>
     <div class="cta"><a class="btn-buy big" href="https://www.zhaket.com" target="_blank" rel="noopener">خرید از ژاکت</a></div>
-    <figure class="hero-shot">
-      <img src="assets/navsanyar/navsanyar_product.png" alt="صفحه محصول ووکامرس با قیمت فرمولی نوسان‌یار">
-      <figcaption>صفحهٔ محصول با قیمت فرمولی<span>محصول «نوسان دلاری» با قیمتی که از فرمول نرخ × ضریب + مبلغ ثابت محاسبه شده است (۱۱۰٬۰۰۰ ریال)؛ با هر تغییر نرخ، همین قیمت خودکار به‌روز می‌شود — تصویر واقعی از نصب افزونه روی وردپرس فارسی</span></figcaption>
-    </figure>
+    <div class="hero-show" id="heroShow">
+      <div class="hero-tabs" role="tablist" aria-label="گردش تصویری امکانات نوسان‌یار">
+        <button class="hero-tab" role="tab" id="htab-0" aria-selected="true" aria-controls="hpanel-0" data-panel="0">نرخ‌های پایه<span class="bar"></span></button>
+        <button class="hero-tab" role="tab" id="htab-1" aria-selected="false" aria-controls="hpanel-1" data-panel="1" tabindex="-1">قیمت فرمولی<span class="bar"></span></button>
+        <button class="hero-tab" role="tab" id="htab-2" aria-selected="false" aria-controls="hpanel-2" data-panel="2" tabindex="-1">کمپین زمان‌بندی‌شده<span class="bar"></span></button>
+        <button class="hero-tab" role="tab" id="htab-3" aria-selected="false" aria-controls="hpanel-3" data-panel="3" tabindex="-1">قیمت در فروشگاه<span class="bar"></span></button>
+      </div>
+      <figure class="hero-shot hero-panel active" role="tabpanel" id="hpanel-0" aria-labelledby="htab-0">
+        <img src="assets/navsanyar/navsanyar_admin.png" alt="زبانه نرخ‌های پایه افزونه نوسان‌یار در پیشخوان">
+        <figcaption>پیشخوان وردپرس — زبانهٔ «نرخ‌های پایه»<span>هر نرخ با نام و مقدار دلخواه به واحد پول فروشگاه تعریف می‌شود (دلار، گرم طلا یا هر نرخ دیگر)؛ با ذخیرهٔ مقدار تازه، همهٔ قیمت‌های متصل در یک مرحله دوباره محاسبه می‌شوند — کاملاً دستی و بدون هیچ اتصال اینترنتی</span></figcaption>
+      </figure>
+      <figure class="hero-shot hero-panel" role="tabpanel" id="hpanel-1" aria-labelledby="htab-1" hidden>
+        <img src="assets/navsanyar/navsanyar_rule.png" alt="جعبه قیمت‌گذاری فرمولی نوسان‌یار در ویرایش محصول">
+        <figcaption>ویرایش محصول — جعبهٔ «نوسان‌یار — قیمت‌گذاری فرمولی»<span>حالت قیمت‌گذاری فرمولی، نرخ پایه (دلار)، ضریب، مبلغ ثابت و گردکردن قیمت؛ قیمت محاسبه‌شدهٔ فعلی همان‌جا نمایش داده می‌شود و با ذخیرهٔ محصول و هر تغییر نرخ، خودکار اعمال می‌شود</span></figcaption>
+      </figure>
+      <figure class="hero-shot hero-panel" role="tabpanel" id="hpanel-2" aria-labelledby="htab-2" hidden>
+        <img src="assets/navsanyar/campaigns.png" alt="زبانه کمپین‌های زمان‌بندی‌شده افزونه نوسان‌یار">
+        <figcaption>کمپین زمان‌بندی‌شده<span>قاعدهٔ درصدی یا مبلغ ثابت روی همهٔ محصولات یا یک دسته، با زمان شروع و پایان؛ در پایان کمپین، قیمت عادی و حراج هر محصول دقیقاً به مقادیر قبل برمی‌گردد</span></figcaption>
+      </figure>
+      <figure class="hero-shot hero-panel" role="tabpanel" id="hpanel-3" aria-labelledby="htab-3" hidden>
+        <img src="assets/navsanyar/navsanyar_product.png" alt="صفحه محصول ووکامرس با قیمت فرمولی نوسان‌یار">
+        <figcaption>صفحهٔ محصول با قیمت فرمولی<span>محصول «نوسان دلاری» با قیمتی که از فرمول نرخ × ضریب + مبلغ ثابت محاسبه شده است (۱۱۰٬۰۰۰ ریال)؛ با هر تغییر نرخ، همین قیمت خودکار به‌روز می‌شود — تصویر واقعی از نصب افزونه روی وردپرس فارسی</span></figcaption>
+      </figure>
+    </div>
   </header>
 
   <main class="wrap">
@@ -264,5 +301,52 @@
     <a class="btn-buy big" href="https://www.zhaket.com" target="_blank" rel="noopener">خرید از ژاکت</a>
   </div>
   <footer>نمایش محیط واقعی افزونه — <b>فروشگاه ویرالین</b></footer>
+  <script>
+  (function () {
+    var show = document.getElementById('heroShow');
+    if (!show) return;
+    var tabs = Array.prototype.slice.call(show.querySelectorAll('.hero-tab'));
+    var panels = Array.prototype.slice.call(show.querySelectorAll('.hero-panel'));
+    var DELAY = 5500, timer = null, current = 0, paused = false;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function select(i, restart) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        /* restart the gold progress bar on the newly active tab */
+        var bar = t.querySelector('.bar');
+        if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      });
+      panels.forEach(function (p, k) {
+        var on = k === i;
+        p.classList.toggle('active', on);
+        if (on) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); }
+      });
+      current = i;
+      if (restart) start();
+    }
+    function start() {
+      stop();
+      if (!paused && !reduceMotion) timer = setInterval(function () { select((current + 1) % tabs.length, false); start(); }, DELAY);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { select(k, true); });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowLeft') n = (k + 1) % tabs.length;
+        if (e.key === 'ArrowRight') n = (k - 1 + tabs.length) % tabs.length;
+        if (n !== null) { e.preventDefault(); tabs[n].focus(); select(n, true); }
+      });
+    });
+    show.addEventListener('mouseenter', function () { paused = true; stop(); });
+    show.addEventListener('mouseleave', function () { paused = false; start(); });
+    show.addEventListener('focusin', function () { paused = true; stop(); });
+    show.addEventListener('focusout', function () { paused = false; start(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { stop(); } else { start(); } });
+    start();
+  })();
+  </script>
 </body>
 </html>
