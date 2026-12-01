@@ -3,335 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پنل‌یار | پنل کاربری حرفه‌ای ووکامرس با داشبورد، علاقه‌مندی و اعلان — فروشگاه ویرالین</title>
-<meta name="description" content="پنل‌یار صفحه «حساب کاربری من» ووکامرس را به یک پنل مدرن، فارسی و راست‌چین تبدیل می‌کند: داشبورد آماری، علاقه‌مندی‌ها، اعلان‌های سفارش، بازدیدهای اخیر و تصویر پروفایل.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<title>افزونه پنل کاربری ووکامرس پنل‌یار | پلاگین PanelYar</title>
+<meta name="description" content="صفحه حساب کاربری ووکامرس را به یک پنل مدرن، فارسی و راست‌چین تبدیل می‌کند؛ با داشبورد آماری، علاقه‌مندی‌ها، اعلان‌های سفارش و بازدیدهای اخیر.">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: Vazirmatn, Tahoma, sans-serif; background: #eef3fd; color: #1e2430; line-height: 1.9; }
-  a { color: #1e40af; }
-  /* ---- top bar: brand + buy button, always visible ---- */
-  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); border-bottom: 1px solid #dbe7fd; box-shadow: 0 2px 12px rgba(30,64,175,.06); }
-  .topbar .in { max-width: 1180px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .topbar .brand { font-weight: 800; font-size: 18px; color: #1e40af; text-decoration: none; white-space: nowrap; }
-  .topbar .brand small { display: block; font-size: 12px; font-weight: 400; color: #7a8494; line-height: 1.4; }
-  .topbar nav { display: flex; gap: 16px; flex-wrap: wrap; margin-inline-start: auto; }
-  .topbar nav a { text-decoration: none; color: #3c4656; font-size: 14.5px; font-weight: 600; }
-  .topbar nav a:hover { color: #1e40af; }
-  .btn-buy { display: inline-block; background: #ea580c; color: #fff !important; text-decoration: none; font-weight: 800; font-size: 16px; padding: 8px 22px; border-radius: 999px; box-shadow: 0 4px 14px rgba(234,88,12,.35); white-space: nowrap; }
-  .btn-buy:hover { background: #c2410c; }
-  .btn-buy.big { font-size: 19px; padding: 13px 34px; }
-  /* ---- hero ---- */
-  .hero { background: linear-gradient(135deg, #0a1847, #1e40af 55%, #2563eb); color: #fff; padding: 52px 20px 40px; text-align: center; }
-  .hero .badge { display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); padding: 2px 14px; border-radius: 999px; font-size: 14px; margin-bottom: 14px; }
-  .hero h1 { font-size: 42px; font-weight: 800; }
-  .hero h2 { font-size: 19px; font-weight: 500; opacity: .92; margin-top: 6px; }
-  .hero p.lead { max-width: 820px; margin: 18px auto 0; font-size: 16.5px; opacity: .95; }
-  .hero .prices { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .hero .price { display: inline-block; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.35); padding: 4px 18px; border-radius: 999px; font-size: 15.5px; font-weight: 700; }
-  .hero .price.old { font-weight: 400; opacity: .8; }
-  .hero .cta { margin-top: 24px; }
-  .hero-shot { max-width: 980px; margin: 30px auto 0; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 44px rgba(4,12,40,.45); text-align: start; }
-  .hero-shot img { width: 100%; display: block; }
-  .hero-shot figcaption { padding: 12px 18px; font-weight: 700; color: #33415c; border-top: 1px solid #dbe7fd; background: #f6f9ff; font-size: 15px; }
-  .hero-shot figcaption span { display: block; font-weight: 400; font-size: 14px; color: #7a8494; }
-  /* ---- hero showcase: auto-rotating tabbed screenshots (real product shots) ---- */
-  .hero-showcase { max-width: 980px; margin: 30px auto 0; }
-  .hero-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
-  .hero-tab { appearance: none; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; padding: 7px 18px 9px; border-radius: 999px; cursor: pointer; position: relative; overflow: hidden; }
-  .hero-tab:hover { background: rgba(255,255,255,.22); }
-  .hero-tab.active { background: #ffc13c; border-color: #ffc13c; color: #0d2666; }
-  .hero-tab.active::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: #0d2666; animation: tabprogress 5.5s linear forwards; }
-  @keyframes tabprogress { from { transform: scaleX(1); transform-origin: right; } to { transform: scaleX(0); transform-origin: right; } }
-  .hero-showcase.paused .hero-tab.active::after { animation-play-state: paused; }
-  .hero-slide { display: none; animation: slidein .45s ease; }
-  .hero-slide.active { display: block; }
-  .hero-slide.narrow { max-width: 430px; margin-inline: auto; }
-  @keyframes slidein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  .hero-hint { margin-top: 12px; font-size: 13.5px; opacity: .85; }
-  /* ---- sections ---- */
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 30px 18px 10px; }
-  section { padding-top: 8px; }
-  h3.sec { font-size: 25px; font-weight: 800; margin: 30px 0 6px; color: #1e40af; }
-  p.secsub { color: #5b6472; margin-bottom: 18px; max-width: 900px; }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-top: 8px; }
-  .card { background: #fff; border: 1px solid #c9d9f8; border-radius: 14px; padding: 20px 22px; }
-  .card h4 { font-size: 17.5px; margin-bottom: 6px; color: #1e40af; }
-  .card p { color: #3c4656; font-size: 15px; }
-  .card ul { list-style: none; }
-  .card li { padding: 3px 0; color: #3c4656; font-size: 15px; }
-  .card li::before { content: "✓"; color: #2563eb; font-weight: 800; margin-left: 8px; }
-  /* ---- advantages ---- */
-  .adv { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-top: 8px; }
-  .adv .card { border: 2px solid #2563eb; background: linear-gradient(180deg, #fff, #f6f9ff); }
-  .adv .num { display: inline-block; background: #1e40af; color: #fff; font-weight: 800; width: 34px; height: 34px; line-height: 34px; text-align: center; border-radius: 50%; margin-bottom: 10px; }
-  /* ---- comparison table ---- */
-  .tblwrap { overflow-x: auto; background: #fff; border: 1px solid #c9d9f8; border-radius: 14px; }
-  table.compare { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 15px; }
-  table.compare th, table.compare td { padding: 12px 16px; border-bottom: 1px solid #e3ebfb; text-align: right; vertical-align: top; }
-  table.compare thead th { background: #1e40af; color: #fff; font-size: 15.5px; }
-  table.compare thead th:first-child { border-radius: 0 13px 0 0; }
-  table.compare thead th:last-child { border-radius: 13px 0 0 0; }
-  table.compare tbody tr:last-child td { border-bottom: none; }
-  table.compare tbody tr:nth-child(even) { background: #f6f9ff; }
-  table.compare td:first-child { font-weight: 700; color: #1e2430; }
-  table.compare td.yes { color: #166534; font-weight: 700; }
-  table.compare td.no { color: #991b1b; }
-  table.compare td.na { color: #7a8494; }
-  .tblnote { font-size: 13.5px; color: #7a8494; margin-top: 10px; }
-  /* ---- screenshots ---- */
-  .gallery { display: grid; grid-template-columns: 1fr; gap: 26px; }
-  figure.shot { background: #fff; border: 1px solid #c9d9f8; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(30,64,175,.07); }
-  figure.shot img { width: 100%; display: block; }
-  figure.shot.narrow { max-width: 430px; margin-inline: auto; width: 100%; }
-  figcaption { padding: 12px 18px; font-weight: 700; color: #33415c; border-top: 1px solid #dbe7fd; background: #f6f9ff; }
-  figcaption span { display: block; font-weight: 400; font-size: 14px; color: #7a8494; }
-  /* ---- prereq strip ---- */
-  .prereq { background: #fff; border: 1px dashed #93b4f5; border-radius: 14px; padding: 16px 22px; margin-top: 34px; font-size: 15px; color: #3c4656; }
-  .prereq b { color: #1e40af; }
-  /* ---- FAQ ---- */
-  .faq { display: grid; gap: 12px; margin-top: 8px; }
-  .faq details { background: #fff; border: 1px solid #c9d9f8; border-radius: 12px; padding: 14px 20px; }
-  .faq summary { font-weight: 800; font-size: 16.5px; color: #1e40af; cursor: pointer; }
-  .faq p { margin-top: 8px; color: #3c4656; font-size: 15px; }
-  /* ---- footer ---- */
-  .footcta { background: linear-gradient(135deg, #0a1847, #1e40af 60%, #2563eb); color: #fff; text-align: center; padding: 44px 20px 40px; margin-top: 44px; }
-  .footcta h3 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
-  .footcta p { opacity: .92; max-width: 640px; margin: 0 auto 22px; font-size: 15.5px; }
-  footer { text-align: center; color: #66707f; padding: 26px 16px 40px; font-size: 15px; background: #eef3fd; }
-  footer b { color: #1e40af; }
-  @media (max-width: 640px) {
-    .hero h1 { font-size: 32px; }
-    .hero h2 { font-size: 17px; }
-    .topbar nav { display: none; }
-    .topbar .in { justify-content: space-between; }
-    h3.sec { font-size: 22px; }
-  }
+@font-face{font-family:Morabba;src:url(assets/fonts/Morabba-Regular.ttf) format('truetype');font-weight:400}
+@font-face{font-family:Morabba;src:url(assets/fonts/Morabba-Bold.ttf) format('truetype');font-weight:700}
+@font-face{font-family:Morabba;src:url(assets/fonts/Morabba-Heavy.ttf) format('truetype');font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg0:#150a2e;--bg1:#2b125c;--bg2:#4c1d95;--acc:#c4b5fd;--acc2:#a78bfa;--pill:#6d28d9;--soft:#d8cdfd;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14)}
+html{scroll-behavior:smooth}
+body{font-family:Morabba,Tahoma,sans-serif;background:linear-gradient(160deg,var(--bg0),var(--bg1) 55%,var(--bg2));color:#fff;min-height:100vh;line-height:1.9}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg0) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px}
+.brand .bic{width:40px;height:40px;border-radius:11px;background:var(--pill);display:grid;place-items:center;color:#fff}
+.brand .bic svg{width:24px;height:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--pill);color:#fff;font-weight:700;border-radius:12px;padding:10px 22px;text-decoration:none;border:1px solid rgba(255,255,255,.25);transition:.2s}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent}
+.hero{padding:56px 0 30px;text-align:center;position:relative}
+.hero-char{position:absolute;left:6px;top:60px;height:176px;width:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));pointer-events:none}
+@media(max-width:1150px){.hero-char{display:none}}
+.badge{display:inline-block;background:var(--card);border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:4px 16px;font-size:14px;font-weight:700}
+.hero h1{font-size:52px;font-weight:900;margin:16px 0 4px}
+.hero h1 .acc{color:var(--acc)}
+.hero .func{font-size:21px;color:var(--soft);max-width:720px;margin:0 auto}
+.pricebox{margin:22px auto 6px;display:inline-flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 22px}
+.pricebox b{font-size:24px;color:var(--acc)}
+.hero .cta{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.showcase{margin:34px auto 10px;max-width:920px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font-family:inherit;font-weight:700;font-size:15px;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 18px;cursor:pointer}
+.tabs button.on{background:var(--pill);color:#fff;border-color:transparent}
+.stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#f4f5f7}
+.stage .bar{height:34px;background:#e8eaef;display:flex;align-items:center;gap:6px;padding:0 14px}
+.stage .bar i{width:11px;height:11px;border-radius:50%;display:block}
+.stage img{width:100%;height:430px;object-fit:cover;object-position:top center;display:none}
+.stage img.on{display:block}
+.progress{height:4px;background:rgba(255,255,255,.15)}
+.progress i{display:block;height:100%;width:0;background:var(--acc)}
+section{padding:44px 0 6px}
+h2.sec{font-size:31px;font-weight:900;text-align:center;margin-bottom:6px}
+p.sub{text-align:center;color:var(--soft);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--pill);display:grid;place-items:center;margin-bottom:10px}
+.card .ic svg{width:26px;height:26px}
+.card h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.card p{font-size:14.5px;color:var(--soft);line-height:1.85}
+.adv{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.adv .card{display:flex;gap:14px;align-items:flex-start}
+.adv .num{font-size:34px;font-weight:900;color:var(--acc);line-height:1.2}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#f4f5f7}
+.shot .bar{height:30px;background:#e8eaef;display:flex;align-items:center;gap:6px;padding:0 12px}
+.shot .bar i{width:10px;height:10px;border-radius:50%;display:block}
+.shot img{width:100%;height:250px;object-fit:cover;object-position:top center;display:block}
+.shot figcaption{background:var(--bg1);color:#fff;font-weight:700;font-size:15px;text-align:center;padding:8px}
+table.cmp{width:100%;border-collapse:separate;border-spacing:0 8px}
+table.cmp th{background:var(--pill);color:#fff;padding:10px 16px;font-size:16px}
+table.cmp th:first-child{border-radius:0 12px 12px 0;text-align:right}
+table.cmp th:last-child{border-radius:12px 0 0 12px}
+table.cmp td{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 16px;font-size:15.5px}
+table.cmp td.f{font-weight:700}
+table.cmp td.c{text-align:center}
+.yes{color:var(--acc);font-weight:900}
+.no{color:var(--soft)}
+.reqs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.reqs span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 18px;font-size:14.5px;color:var(--soft)}
+.reqs b{color:#fff}
+.faq{max-width:820px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;font-size:16.5px}
+details p{color:var(--soft);font-size:15px;margin-top:6px}
+footer.site{margin-top:52px;border-top:1px solid var(--line);padding:30px 0 40px;text-align:center}
+footer.site .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+footer.site small{color:var(--soft)}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:38px}.stage img{height:300px}}
+@media(max-width:560px){.grid,.adv,.shots{grid-template-columns:1fr}.stage img{height:230px}.hero{padding-top:36px}}
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="in">
-      <a class="brand" href="index.html">فروشگاه ویرالین<small>افزونه‌های وردپرس و ووکامرس</small></a>
-      <nav>
-        <a href="#features">امکانات</a>
-        <a href="#advantages">مزیت‌ها</a>
-        <a href="#compare">مقایسه</a>
-        <a href="#shots">تصاویر محیط افزونه</a>
-        <a href="#faq">سوالات متداول</a>
-      </nav>
-      <a class="btn-buy" href="https://www.zhaket.com" target="_blank" rel="noopener">خرید از ژاکت</a>
-    </div>
-  </div>
-
-  <header class="hero">
-    <span class="badge">افزونهٔ وردپرس و ووکامرس</span>
-    <h1>پنل‌یار</h1>
-    <h2>«حساب کاربری من» ووکامرس را به یک پنل مدرن، فارسی و راست‌چین تبدیل کنید</h2>
-    <p class="lead">داشبوردی با کارت‌های آماری و سفارش‌های اخیر، علاقه‌مندی‌ها، اعلان‌های تغییر وضعیت سفارش، بازدیدهای اخیر و تصویر پروفایل — همه در همان صفحهٔ حساب کاربری مشتری، بدون کدنویسی و بدون تغییر در سبد خرید و تسویه‌حساب.</p>
-    <div class="prices"><span class="price">عرضهٔ اولیه: ۵۴۵٬۰۰۰ تومان</span><span class="price old">قیمت پایه: ۸۹۰٬۰۰۰ تومان</span><span class="price">۳۹٪ تخفیف جشنوارهٔ انتشار</span></div>
-    <div class="cta"><a class="btn-buy big" href="https://www.zhaket.com" target="_blank" rel="noopener">خرید از ژاکت</a></div>
-    <div class="hero-showcase" id="heroShowcase">
-      <div class="hero-tabs" role="tablist" aria-label="بخش‌های پنل‌یار">
-        <button class="hero-tab active" type="button" role="tab" data-slide="0" aria-selected="true">داشبورد آماری</button>
-        <button class="hero-tab" type="button" role="tab" data-slide="1" aria-selected="false">علاقه‌مندی‌ها</button>
-        <button class="hero-tab" type="button" role="tab" data-slide="2" aria-selected="false">اعلان‌های سفارش</button>
-        <button class="hero-tab" type="button" role="tab" data-slide="3" aria-selected="false">نمای موبایل</button>
-      </div>
-      <figure class="hero-shot hero-slide active">
-        <img src="assets/panelyar/panelyar_front_dashboard.png" alt="داشبورد حساب کاربری مشتری با افزونه پنل‌یار">
-        <figcaption>داشبورد حساب کاربری مشتری با پنل‌یار<span>کارت‌های آماری زنده (کل سفارش‌ها، تکمیل‌شده‌ها، دانلودها و علاقه‌مندی‌ها)، جدول سفارش‌های اخیر و دسترسی سریع به همهٔ بخش‌های حساب — تصویر واقعی از نصب افزونه روی وردپرس فارسی</span></figcaption>
-      </figure>
-      <figure class="hero-shot hero-slide">
-        <img src="assets/panelyar/panelyar_front_wishlist.png" alt="صفحه علاقه‌مندی‌های افزونه پنل‌یار">
-        <figcaption>صفحهٔ «علاقه‌مندی‌ها» در حساب کاربری<span>سه محصول واقعی با تصویر، قیمت، دکمهٔ «افزودن به سبد خرید» و دکمهٔ حذف؛ افزودن و حذف با ایجکس و بدون بارگذاری دوبارهٔ صفحه انجام می‌شود</span></figcaption>
-      </figure>
-      <figure class="hero-shot hero-slide">
-        <img src="assets/panelyar/notifications.png" alt="اعلان‌های تغییر وضعیت سفارش در پنل‌یار">
-        <figcaption>اعلان‌های تغییر وضعیت سفارش<span>با هر تغییر وضعیت سفارش، اعلانی برای مشتری ساخته می‌شود و تعداد خوانده‌نشده‌ها کنار منوی اعلان‌ها نمایش داده می‌شود؛ حداکثر ۳۰ اعلان آخر نگه داشته می‌شود</span></figcaption>
-      </figure>
-      <figure class="hero-shot hero-slide narrow">
-        <img src="assets/panelyar/panelyar_mobile.png" alt="داشبورد پنل‌یار در موبایل">
-        <figcaption>نمای موبایل داشبورد<span>کارت کاربر با تصویر پروفایل، تاریخ عضویت و نوار تکمیل پروفایل در موبایل؛ پنل در نمایش کوچک هم راست‌چین و خوانا می‌ماند</span></figcaption>
-      </figure>
-      <p class="hero-hint">نمایش خودکار هر چند ثانیه جابه‌جا می‌شود؛ روی هر زبانه بزنید تا همان بخش را ببینید. همهٔ تصاویر از نصب واقعی افزونه گرفته شده‌اند.</p>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section id="features">
-      <h3 class="sec">امکانات پنل‌یار</h3>
-      <p class="secsub">هر ویژگی پنل‌یار دقیقاً همان کاری را می‌کند که در ادامه آمده است؛ بدون هیچ قابلیت پنهان یا وعدهٔ اضافه.</p>
-      <div class="features">
-        <div class="card">
-          <h4>داشبورد مدرن و کارت‌های آماری</h4>
-          <p>چهار کارت آماری شامل کل سفارش‌ها، سفارش‌های تکمیل‌شده، دانلودهای در دسترس و تعداد علاقه‌مندی‌ها در پیشخوان حساب کاربری نمایش داده می‌شود؛ جدول پنج سفارش اخیر و کاشی‌های دسترسی سریع نیز در همین صفحه قرار دارد.</p>
-        </div>
-        <div class="card">
-          <h4>علاقه‌مندی‌ها</h4>
-          <p>دکمه قلب روی صفحه محصول و کارت‌های فروشگاه، محصول را بدون بارگذاری دوباره صفحه ذخیره یا حذف می‌کند؛ مشتری در بخش علاقه‌مندی‌های حساب خود می‌تواند محصول را مستقیم به سبد خرید اضافه کند یا حذف کند.</p>
-        </div>
-        <div class="card">
-          <h4>اعلان‌های سفارش</h4>
-          <p>با هر تغییر وضعیت سفارش، اعلانی برای صاحب سفارش ساخته می‌شود و تعداد خوانده‌نشده‌ها کنار منوی اعلان‌ها نمایش داده می‌شود؛ با بازکردن صفحه اعلان‌ها، همه خوانده‌شده حساب می‌شوند و حداکثر ۳۰ اعلان آخر نگه داشته می‌شود.</p>
-        </div>
-        <div class="card">
-          <h4>بازدیدهای اخیر</h4>
-          <p>ده محصول آخری که مشتری مشاهده کرده، در بخش بازدیدهای اخیر فهرست می‌شود؛ این بخش برای مهمان‌ها با کوکی کار می‌کند و پس از ورود، در حساب مشتری هم ذخیره می‌شود.</p>
-        </div>
-        <div class="card">
-          <h4>تصویر پروفایل</h4>
-          <p>مشتری در صفحه جزئیات حساب می‌تواند تصویر پروفایل خود را بارگذاری کند؛ تصویر در کتابخانه رسانه ذخیره و در کل سایت جای گراواتار نمایش داده می‌شود. قالب‌های مجاز PNG، JPG، GIF و WebP با حداکثر حجم یک مگابایت است.</p>
-        </div>
-        <div class="card">
-          <h4>نوار تکمیل پروفایل</h4>
-          <p>درصد کامل‌بودن اطلاعات حساب، شامل نام، تلفن، نشانی و تصویر پروفایل، در کارت کاربر نمایش داده می‌شود و مشتری را به تکمیل اطلاعات حساب هدایت می‌کند؛ نمایش این نوار از تنظیمات قابل خاموش‌کردن است.</p>
-        </div>
-        <div class="card">
-          <h4>مدیریت منوها</h4>
-          <p>از پیشخوان وردپرس می‌توانید نمایش هر بخش منو را فعال یا غیرفعال کنید، نام نمایشی و ترتیب آن را تغییر دهید و پیوندهای سفارشی مانند صفحه پشتیبانی را زیر منوی اصلی اضافه کنید.</p>
-        </div>
-        <div class="card">
-          <h4>تنظیمات ظاهر</h4>
-          <p>رنگ اصلی پنل، رنگ پس‌زمینه و متن نوار کناری و سمت قرارگیری نوار کناری (راست یا چپ) از تنظیمات افزونه قابل تغییر است تا پنل با ظاهر فروشگاه هماهنگ شود.</p>
-        </div>
-        <div class="card">
-          <h4>امنیت و سازگاری</h4>
-          <p>همه فرم‌ها و درخواست‌های ایجکس با نانس و بررسی سطح دسترسی محافظت می‌شوند و افزونه هیچ درخواستی به سرویس خارجی نمی‌فرستد؛ بدون ووکامرس فعال، افزونه بدون خطا کنار می‌رود و سبد خرید و تسویه‌حساب تغییری نمی‌کنند.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="advantages">
-      <h3 class="sec">چرا پنل‌یار؟</h3>
-      <p class="secsub">دو مزیت اصلی پنل‌یار نسبت به پنل پیش‌فرض ووکامرس و پنل‌های کاربری عمومی بازار:</p>
-      <div class="adv">
-        <div class="card">
-          <span class="num">۱</span>
-          <h4>همهٔ امکانات پس از خرید، در یک پنل</h4>
-          <p>پنل پیش‌فرض ووکامرس فقط چند پیوند متنی دارد؛ پنل‌یار داشبورد آماری، علاقه‌مندی، اعلان سفارش، بازدید اخیر، تصویر پروفایل و نوار تکمیل پروفایل را به همان صفحهٔ حساب کاربری اضافه می‌کند. پنل‌های کاربری عمومی مثل «آپ» تمرکز اصلی‌شان ورود و ثبت‌نام با موبایل است، اما پنل‌یار دقیقاً روی تجربهٔ مشتری بعد از خرید تمرکز دارد.</p>
-        </div>
-        <div class="card">
-          <span class="num">۲</span>
-          <h4>مدیریت کامل از پیشخوان، بدون کدنویسی و بدون سرویس خارجی</h4>
-          <p>منوها، نام و ترتیب بخش‌ها، پیوندهای سفارشی، رنگ‌ها و سمت نوار کناری — همه از پیشخوان فارسی وردپرس تنظیم می‌شوند. افزونه هیچ درخواستی به سرویس خارجی نمی‌فرستد و سبد خرید و تسویه‌حساب را دست نمی‌زند؛ پس روی هر هاستی، سبک و مستقل کار می‌کند.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="compare">
-      <h3 class="sec">مقایسهٔ پنل‌یار با روش سنتی و افزونهٔ مشابه</h3>
-      <p class="secsub">جدول زیر بر اساس امکانات ثبت‌شدهٔ هر محصول تنظیم شده است؛ خانه‌های خالی یعنی آن قابلیت در توضیحات منتشرشدهٔ محصول ذکر نشده است.</p>
-      <div class="tblwrap">
-        <table class="compare">
-          <thead>
-            <tr><th>قابلیت</th><th>پنل‌یار</th><th>حساب کاربری پیش‌فرض ووکامرس</th><th>پنل کاربری آپ (UP)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>داشبورد با کارت‌های آماری</td><td class="yes">دارد</td><td class="no">ندارد — فقط پیوندهای متنی</td><td class="yes">دارد (داشبورد شخصی)</td></tr>
-            <tr><td>علاقه‌مندی‌ها (Wishlist)</td><td class="yes">دارد</td><td class="no">ندارد</td><td class="na">—</td></tr>
-            <tr><td>اعلان تغییر وضعیت سفارش</td><td class="yes">دارد</td><td class="no">ندارد</td><td class="na">در حال بازنویسی (طبق پاسخ فروشنده در صفحهٔ محصول)</td></tr>
-            <tr><td>بازدیدهای اخیر</td><td class="yes">دارد</td><td class="no">ندارد</td><td class="na">—</td></tr>
-            <tr><td>تصویر پروفایل</td><td class="yes">دارد (بارگذاری از جزئیات حساب)</td><td class="no">ندارد (گراواتار پیش‌فرض)</td><td class="yes">دارد (مدیریت پروفایل)</td></tr>
-            <tr><td>نوار تکمیل پروفایل</td><td class="yes">دارد</td><td class="no">ندارد</td><td class="na">—</td></tr>
-            <tr><td>مدیریت منوها (نام، ترتیب، پیوند سفارشی)</td><td class="yes">دارد</td><td class="no">ندارد</td><td class="yes">دارد (منوی سفارشی برای نقش‌های کاربر)</td></tr>
-            <tr><td>سفارشی‌سازی ظاهر پنل</td><td class="yes">رنگ اصلی، رنگ نوار کناری و سمت آن</td><td class="no">ندارد</td><td class="yes">دارد (سفارشی‌سازی کامل ظاهر)</td></tr>
-            <tr><td>ورود و ثبت‌نام با موبایل (OTP)</td><td class="no">ندارد</td><td class="no">ندارد</td><td class="yes">دارد</td></tr>
-            <tr><td>تداخل با سبد خرید و تسویه‌حساب</td><td class="yes">بدون تداخل</td><td class="yes">—</td><td class="yes">بدون تداخل (طبق توضیحات محصول)</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="tblnote">مشخصات «آپ» بر اساس صفحهٔ محصول آن در ژاکت و مقالهٔ وبلاگ ژاکت دربارهٔ افزونه‌های پنل کاربری تنظیم شده است. «—» یعنی آن قابلیت در توضیحات منتشرشدهٔ محصول ذکر نشده است.</p>
-    </section>
-
-    <section id="shots">
-      <h3 class="sec">تصاویر واقعی از محیط افزونه</h3>
-      <p class="secsub">تصاویر زیر از نصب واقعی افزونه روی وردپرس فارسی و ووکامرس گرفته شده‌اند؛ بدون هیچ ویرایش یا صحنه‌سازی. تصاویر داشبورد و علاقه‌مندی‌ها، بخش محتوای پنل حساب کاربری را نشان می‌دهند.</p>
-      <div class="gallery">
-        <figure class="shot">
-          <img src="assets/panelyar/panelyar_admin.png" alt="تنظیمات افزونه پنل‌یار در پیشخوان وردپرس">
-          <figcaption>پیشخوان وردپرس — زبانهٔ «عمومی»<span>روشن و خاموش‌کردن پنل، تصویر پروفایل، نوار تکمیل پروفایل و پاک‌سازی داده‌ها هنگام حذف افزونه؛ زبانه‌های منوها و ظاهر هم در همین صفحه‌اند</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/panelyar/panelyar_front_dashboard.png" alt="داشبورد حساب کاربری افزونه پنل‌یار">
-          <figcaption>داشبورد حساب کاربری مشتری<span>کارت‌های آماری زنده (کل سفارش‌ها، تکمیل‌شده‌ها، دانلودها و علاقه‌مندی‌ها)، جدول سفارش‌های اخیر با وضعیت و دکمهٔ مشاهده، و کاشی‌های دسترسی سریع به همهٔ بخش‌های حساب</span></figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/panelyar/panelyar_front_wishlist.png" alt="صفحه علاقه‌مندی‌های افزونه پنل‌یار">
-          <figcaption>صفحهٔ «علاقه‌مندی‌ها» در حساب کاربری<span>سه محصول واقعی با تصویر، قیمت، دکمهٔ «افزودن به سبد خرید» و دکمهٔ حذف؛ افزودن و حذف با ایجکس و بدون بارگذاری دوبارهٔ صفحه انجام می‌شود</span></figcaption>
-        </figure>
-        <figure class="shot narrow">
-          <img src="assets/panelyar/panelyar_mobile.png" alt="داشبورد پنل‌یار در موبایل">
-          <figcaption>نمای موبایل داشبورد<span>کارت کاربر با تصویر پروفایل، تاریخ عضویت و نوار تکمیل پروفایل در موبایل؛ پنل در نمایش کوچک هم راست‌چین و خوانا می‌ماند</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <div class="prereq"><b>پیش‌نیازها:</b> وردپرس ۵٫۸ یا بالاتر (آزمایش‌شده تا وردپرس ۷٫۱) — PHP ۷٫۴ یا بالاتر — ووکامرس فعال (الزامی؛ بدون ووکامرس، افزونه بدون خطا کنار می‌رود) — سازگار با قالب‌های استاندارد ووکامرس. نسخهٔ افزونه: ۱٫۰٫۰</div>
-
-    <section id="faq">
-      <h3 class="sec">سوالات متداول</h3>
-      <p class="secsub">پاسخ سوال‌هایی که خریداران معمولاً پیش از خرید می‌پرسند:</p>
-      <div class="faq">
-        <details>
-          <summary>نصب پنل‌یار به دانش فنی نیاز دارد؟</summary>
-          <p>خیر؛ فایل افزونه را از بخش افزونه‌ها بارگذاری و فعال می‌کنید و پنل همان‌جا روی صفحه حساب کاربری فعال می‌شود؛ تنظیم منوها و رنگ‌ها هم از پیشخوان انجام می‌شود.</p>
-        </details>
-        <details>
-          <summary>پنل‌یار با قالب من سازگار است؟</summary>
-          <p>پنل‌یار روی قالب‌های استاندارد ووکامرس سوار می‌شود و چیدمان خودش را با استایل مستقل می‌سازد؛ رنگ‌ها و سمت نوار کناری هم از تنظیمات قابل تغییر است. اگر قالب شما فهرست محصول کاملاً سفارشی دارد، ممکن است دکمه علاقه‌مندی روی آن نمایش داده نشود.</p>
-        </details>
-        <details>
-          <summary>آیا پنل‌یار با سبد خرید و تسویه‌حساب تداخل دارد؟</summary>
-          <p>نه؛ پنل‌یار فقط صفحه حساب کاربری را تغییر می‌دهد و سبد خرید و تسویه‌حساب دست‌نخورده می‌مانند.</p>
-        </details>
-        <details>
-          <summary>تفاوت پنل‌یار با پنل پیش‌فرض ووکامرس چیست؟</summary>
-          <p>پنل پیش‌فرض فقط پیوندهای متنی دارد؛ پنل‌یار داشبورد آماری، علاقه‌مندی‌ها، اعلان‌های سفارش، بازدیدهای اخیر، تصویر پروفایل و منوی قابل تنظیم را به همان صفحه اضافه می‌کند.</p>
-        </details>
-        <details>
-          <summary>پشتیبانی و به‌روزرسانی چطور انجام می‌شود؟</summary>
-          <p>پشتیبانی از طریق تیکت ژاکت و به‌روزرسانی‌ها از پنل ژاکت در دسترس است.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <div class="footcta">
-    <h3>پنل‌یار را برای فروشگاه خودتان بگیرید</h3>
-    <p>این محصول به‌زودی در ژاکت منتشر می‌شود؛ تا زمان انتشار، دکمهٔ خرید زیر شما را به صفحهٔ اصلی ژاکت می‌برد و پس از انتشار، مستقیم به صفحهٔ محصول وصل می‌شود.</p>
-    <a class="btn-buy big" href="https://www.zhaket.com" target="_blank" rel="noopener">خرید از ژاکت</a>
-  </div>
-  <footer>نمایش محیط واقعی افزونه — <b>فروشگاه ویرالین</b></footer>
-  <script>
-  (function () {
-    var box = document.getElementById('heroShowcase');
-    if (!box) return;
-    var tabs = Array.prototype.slice.call(box.querySelectorAll('.hero-tab'));
-    var slides = Array.prototype.slice.call(box.querySelectorAll('.hero-slide'));
-    var current = 0, timer = null, DELAY = 5500;
-    function show(i) {
-      current = (i + tabs.length) % tabs.length;
-      tabs.forEach(function (t, k) {
-        t.classList.toggle('active', k === current);
-        t.setAttribute('aria-selected', k === current ? 'true' : 'false');
-      });
-      slides.forEach(function (s, k) { s.classList.toggle('active', k === current); });
-    }
-    function restart() {
-      clearInterval(timer);
-      timer = setInterval(function () { show(current + 1); }, DELAY);
-    }
-    tabs.forEach(function (t, k) {
-      t.addEventListener('click', function () { show(k); restart(); });
-    });
-    box.addEventListener('mouseenter', function () { clearInterval(timer); box.classList.add('paused'); });
-    box.addEventListener('mouseleave', function () { box.classList.remove('paused'); restart(); });
-    box.addEventListener('focusin', function () { clearInterval(timer); box.classList.add('paused'); });
-    box.addEventListener('focusout', function () { box.classList.remove('paused'); restart(); });
-    timer = setInterval(function () { show(current + 1); }, DELAY);
-  })();
-  </script>
+<header class="site"><div class="wrap">
+<div class="brand"><span class="bic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M9 12h12"/></svg></span>پنل‌یار</div>
+<a class="btn" href="https://www.zhaket.com">خرید از ژاکت</a>
+</div></header>
+<div class="wrap">
+<div class="hero">
+<img class="hero-char" src="assets/hero_char_panelyar.png" alt="">
+<span class="badge">افزونه وردپرس و ووکامرس</span>
+<h1>پنل<span class="acc">‌یار</span></h1>
+<p class="func">صفحه حساب کاربری ووکامرس را به یک پنل مدرن، فارسی و راست‌چین تبدیل می‌کند؛ با داشبورد آماری، علاقه‌مندی‌ها، اعلان‌های سفارش و بازدیدهای اخیر.</p>
+<div class="pricebox"><span>قیمت عرضه در ژاکت:</span><b>۵۴۵٬۰۰۰ تومان</b></div>
+<div class="cta"><a class="btn" href="https://www.zhaket.com">خرید از ژاکت</a><a class="btn ghost" href="#features">مشاهده امکانات</a></div>
+<div class="showcase">
+<div class="tabs"><button type="button">داشبورد مشتری</button><button type="button">علاقه‌مندی‌ها</button><button type="button">اعلان‌ها</button><button type="button">مدیریت منوها</button></div>
+<div class="stage"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div><img src="assets/panelyar/v6_dashboard.png" alt="داشبورد مشتری"><img src="assets/panelyar/v6_wishlist.png" alt="علاقه‌مندی‌ها"><img src="assets/panelyar/v6_notifications.png" alt="اعلان‌ها"><img src="assets/panelyar/v6_admin.png" alt="مدیریت منوها"></div>
+<div class="progress"><i></i></div>
+</div>
+</div>
+<section id="features"><h2 class="sec">امکانات پنل‌یار</h2><p class="sub">همه قابلیت‌های افزونه در یک نگاه</p><div class="grid"><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M9 12h12"/></svg></div><h3>داشبورد مدرن و کارت‌های آماری</h3><p>چهار کارت آماری شامل کل سفارش‌ها، سفارش‌های تکمیل‌شده، دانلودهای در دسترس و تعداد علاقه‌مندی‌ها، با جدول پنج سفارش اخیر و کاشی‌های دسترسی سریع.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-9-9c-1.2-2.7.5-6 3.5-6C9 5 12 8 12 8s3-3 5.5-3C20.5 5 22.2 8.3 21 11c-2 4.5-9 9-9 9z"/></svg></div><h3>علاقه‌مندی‌ها</h3><p>دکمه قلب روی صفحه محصول و کارت‌های فروشگاه، محصول را بدون بارگذاری دوباره صفحه ذخیره می‌کند و مشتری از حساب خود مستقیم به سبد خرید اضافه می‌کند.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15L6 16z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></div><h3>اعلان‌های سفارش</h3><p>با هر تغییر وضعیت سفارش، اعلانی برای صاحب سفارش ساخته می‌شود و تعداد خوانده‌نشده‌ها کنار منوی اعلان‌ها نمایش داده می‌شود.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>بازدیدهای اخیر</h3><p>ده محصول آخری که مشتری مشاهده کرده در بخش بازدیدهای اخیر فهرست می‌شود؛ برای مهمان‌ها با کوکی و پس از ورود در حساب مشتری.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></div><h3>تصویر پروفایل</h3><p>مشتری در صفحه جزئیات حساب تصویر پروفایل بارگذاری می‌کند و تصویر در کل سایت جای گراواتار نمایش داده می‌شود.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>نوار تکمیل پروفایل</h3><p>درصد کامل‌بودن اطلاعات حساب شامل نام، تلفن، نشانی و تصویر پروفایل در کارت کاربر نمایش داده می‌شود.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h13M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="17" r="2"/></svg></div><h3>مدیریت منوها</h3><p>از پیشخوان وردپرس نمایش هر بخش را فعال یا پنهان کنید، نام و ترتیب آن را تغییر دهید و پیوندهای سفارشی اضافه کنید.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3 3 3-3 5 5"/></svg></div><h3>تنظیمات ظاهر</h3><p>رنگ اصلی پنل، رنگ پس‌زمینه و متن نوار کناری و سمت قرارگیری آن از تنظیمات افزونه قابل تغییر است.</p></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>امنیت و سازگاری</h3><p>همه فرم‌ها و درخواست‌ها با نانس و بررسی سطح دسترسی محافظت می‌شوند و افزونه هیچ درخواستی به سرویس خارجی نمی‌فرستد.</p></div></div></section>
+<section><h2 class="sec">مزیت‌های کلیدی</h2><p class="sub">چرا پنل‌یار؟</p><div class="adv"><div class="card"><div class="num">1</div><div><h3>سه امکان تازه در همان صفحه حساب کاربری</h3><p>علاقه‌مندی‌ها، اعلان‌های سفارش و بازدیدهای اخیر به همان صفحه‌ای اضافه می‌شود که مشتری می‌شناسد؛ بدون نیاز به افزونه‌های جانبی یا تغییر مسیر مشتری.</p></div></div><div class="card"><div class="num">2</div><div><h3>بدون دست‌کاری سبد خرید و تسویه‌حساب</h3><p>پنل‌یار فقط صفحه حساب کاربری را تغییر می‌دهد؛ سبد خرید، تسویه‌حساب و بخش‌های استاندارد ووکامرس دست‌نخورده می‌مانند.</p></div></div></div></section>
+<section><h2 class="sec">نمایی از محیط محصول</h2><p class="sub">تصاویر واقعی از محیط افزونه در یک فروشگاه نمونه</p><div class="shots"><figure class="shot"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div><img src="assets/panelyar/v6_dashboard.png" alt="داشبورد حساب کاربری مشتری"><figcaption>داشبورد حساب کاربری مشتری</figcaption></figure><figure class="shot"><div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div><img src="assets/panelyar/v6_wishlist.png" alt="علاقه‌مندی‌ها با افزودن به سبد خرید"><figcaption>علاقه‌مندی‌ها با افزودن به سبد خرید</figcaption></figure></div></section>
+<section><h2 class="sec">مقایسه با حساب پیش‌فرض ووکامرس</h2><p class="sub">&nbsp;</p>
+<table class="cmp"><tr><th>ویژگی</th><th style="text-align:center">پنل‌یار</th><th style="text-align:center">حساب پیش‌فرض ووکامرس</th></tr><tr><td class="f">داشبورد آماری سفارش‌ها</td><td class="c"><span class="yes">دارد ✓</span></td><td class="c"><span class="no">ندارد ✗</span></td></tr><tr><td class="f">علاقه‌مندی‌ها</td><td class="c"><span class="yes">دارد ✓</span></td><td class="c"><span class="no">ندارد ✗</span></td></tr><tr><td class="f">اعلان تغییر وضعیت سفارش</td><td class="c"><span class="yes">دارد ✓</span></td><td class="c"><span class="no">ندارد ✗</span></td></tr><tr><td class="f">منوی قابل تنظیم</td><td class="c"><span class="yes">دارد ✓</span></td><td class="c"><span class="no">ندارد ✗</span></td></tr></table></section>
+<section><h2 class="sec">پیش‌نیازها و سازگاری</h2><p class="sub">&nbsp;</p><div class="reqs"><span><b>وردپرس:</b> ۵٫۸ یا بالاتر</span><span><b>PHP:</b> ۷٫۴ یا بالاتر</span><span><b>افزونه موردنیاز:</b> ووکامرس فعال</span><span><b>قالب:</b> قالب‌های استاندارد ووکامرس</span><span><b>نسخه افزونه:</b> ۱٫۰٫۰</span></div></section>
+<section><h2 class="sec">سوالات متداول</h2><p class="sub">&nbsp;</p><div class="faq"><details><summary>نصب پنل‌یار به دانش فنی نیاز دارد؟</summary><p>خیر؛ فایل افزونه را از بخش افزونه‌ها بارگذاری و فعال می‌کنید و پنل همان‌جا روی صفحه حساب کاربری فعال می‌شود؛ تنظیم منوها و رنگ‌ها هم از پیشخوان انجام می‌شود.</p></details><details><summary>پنل‌یار با قالب من سازگار است؟</summary><p>پنل‌یار روی قالب‌های استاندارد ووکامرس سوار می‌شود و چیدمان خودش را با استایل مستقل می‌سازد؛ رنگ‌ها و سمت نوار کناری هم از تنظیمات قابل تغییر است.</p></details><details><summary>آیا پنل‌یار با سبد خرید و تسویه‌حساب تداخل دارد؟</summary><p>نه؛ پنل‌یار فقط صفحه حساب کاربری را تغییر می‌دهد و سبد خرید و تسویه‌حساب دست‌نخورده می‌مانند.</p></details><details><summary>تفاوت پنل‌یار با پنل پیش‌فرض ووکامرس چیست؟</summary><p>پنل پیش‌فرض فقط پیوندهای متنی دارد؛ پنل‌یار داشبورد آماری، علاقه‌مندی‌ها، اعلان‌های سفارش، بازدیدهای اخیر، تصویر پروفایل و منوی قابل تنظیم را به همان صفحه اضافه می‌کند.</p></details><details><summary>پشتیبانی و به‌روزرسانی چطور انجام می‌شود؟</summary><p>پشتیبانی از طریق تیکت ژاکت و به‌روزرسانی‌ها از پنل ژاکت در دسترس است.</p></details></div></section>
+</div>
+<footer class="site"><div class="wrap"><div class="row">
+<div class="brand"><span class="bic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M9 12h12"/></svg></span>پنل‌یار</div>
+<a class="btn" href="https://www.zhaket.com">خرید از ژاکت</a>
+</div><small>نسخه ۱٫۰٫۰، پشتیبانی و به‌روزرسانی از طریق ژاکت</small></div></footer>
+<script>
+const tabs=[...document.querySelectorAll('.tabs button')],imgs=[...document.querySelectorAll('.stage img')],bar=document.querySelector('.progress i');
+let cur=0,timer=null,start=0;const DUR=5500,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i){cur=i;tabs.forEach((t,j)=>t.classList.toggle('on',j===i));imgs.forEach((m,j)=>m.classList.toggle('on',j===i));start=performance.now()}
+function tick(t){if(!timer)return;const p=Math.min(1,(t-start)/DUR);bar.style.width=(p*100)+'%';if(p>=1){show((cur+1)%tabs.length)}requestAnimationFrame(tick)}
+function play(){if(reduced)return;timer=true;start=performance.now();requestAnimationFrame(tick)}
+function stop(){timer=null;bar.style.width='0%'}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{show(i)}));
+const sc=document.querySelector('.showcase');
+sc.addEventListener('mouseenter',stop);sc.addEventListener('mouseleave',play);
+sc.addEventListener('focusin',stop);sc.addEventListener('focusout',play);
+show(0);play();
+</script>
 </body>
 </html>
